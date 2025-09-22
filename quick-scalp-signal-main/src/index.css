@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Forex Trading Bot Design System - Professional Trading Platform Theme */
+
+@layer base {
+  :root {
+    /* Trading Platform Dark Theme */
+    --background: 220 13% 9%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 13% 12%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 13% 12%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 220 13% 16%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 220 13% 16%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 142 76% 36%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 220 13% 16%;
+    --input: 220 13% 16%;
+    --ring: 142 76% 36%;
+
+    --radius: 0.75rem;
+
+    /* Trading Specific Colors */
+    --bull: 142 76% 36%; /* Neon Green for Buy signals */
+    --bear: 0 72% 51%; /* Red for Sell signals */
+    --neutral: 48 100% 67%; /* Gold for Hold/Neutral */
+    --chart-grid: 220 13% 20%;
+    --price-up: 142 86% 55%;
+    --price-down: 0 82% 63%;
+    
+    /* Gradients */
+    --gradient-bull: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 86% 45%));
+    --gradient-bear: linear-gradient(135deg, hsl(0 72% 51%), hsl(0 82% 60%));
+    --gradient-neutral: linear-gradient(135deg, hsl(48 100% 67%), hsl(48 100% 77%));
+    --gradient-bg: linear-gradient(135deg, hsl(220 13% 9%), hsl(220 13% 12%));
+    
+    /* Shadows & Effects */
+    --glow-bull: 0 0 20px hsl(142 76% 36% / 0.3);
+    --glow-bear: 0 0 20px hsl(0 72% 51% / 0.3);
+    --card-shadow: 0 8px 32px hsl(220 13% 4% / 0.4);
+    
+    /* Animations */
+    --pulse-duration: 2s;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode uses same trading theme */
+    --background: 220 13% 9%;
+    --foreground: 210 20% 98%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    background: var(--gradient-bg);
+  }
+}
+
+@layer components {
+  .trading-card {
+    @apply bg-card border border-border rounded-xl shadow-lg;
+    box-shadow: var(--card-shadow);
+  }
+  
+  .signal-bull {
+    @apply bg-gradient-to-r text-white font-semibold;
+    background: var(--gradient-bull);
+    box-shadow: var(--glow-bull);
+  }
+  
+  .signal-bear {
+    @apply bg-gradient-to-r text-white font-semibold;
+    background: var(--gradient-bear);
+    box-shadow: var(--glow-bear);
+  }
+  
+  .signal-neutral {
+    @apply bg-gradient-to-r text-black font-semibold;
+    background: var(--gradient-neutral);
+  }
+  
+  .price-up {
+    color: hsl(var(--price-up));
+  }
+  
+  .price-down {
+    color: hsl(var(--price-down));
+  }
+  
+  .pulse-bull {
+    animation: pulse-bull var(--pulse-duration) infinite;
+  }
+  
+  .pulse-bear {
+    animation: pulse-bear var(--pulse-duration) infinite;
+  }
+}
+
+@keyframes pulse-bull {
+  0%, 100% { box-shadow: var(--glow-bull); }
+  50% { box-shadow: 0 0 30px hsl(142 76% 36% / 0.5); }
+}
+
+@keyframes pulse-bear {
+  0%, 100% { box-shadow: var(--glow-bear); }
+  50% { box-shadow: 0 0 30px hsl(0 72% 51% / 0.5); }
+}
